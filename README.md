@@ -16,17 +16,15 @@ Check symptoms, ask a health question, get a lab report explained and find care 
 
 ## Watch the launch video
 
-
-
 https://github.com/user-attachments/assets/fa07f42b-e5a8-4cee-9648-d6639946a02f
 
-
-
-
-
-
-
 One minute, with sound. The booking shown is a preview. Music by Sascha Ende ([ende.app](https://ende.app)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Want the full project?
+
+The source code, setup guide, project report, presentation and technical documentation are available on request. I can also help you set it up or adapt it to your needs.
+
+**[Email me for access and licensing](mailto:shaikhomar264@gmail.com?subject=HealthCare%20AI%3A%20source%20code%20access&body=Hi%20Omar%2C%0A%0AI%27m%20interested%20in%20HealthCare%20AI.%0A%0AWhat%20I%20want%20to%20build%3A%20%0AWhat%20I%20need%20%28code%2C%20setup%20help%2C%20custom%20version%29%3A%20)** and tell me what you'd like to build. If the link doesn't open, write to shaikhomar264@gmail.com.
 
 ## What it does
 
@@ -90,10 +88,6 @@ Multimodal AI and API integration, agentic workflow design, chatbot, medical rep
 Multimodal AI integration, LLM-based clinical reasoning, system architecture, telemedicine workflow, backend and full-stack orchestration<br>
 [GitHub](https://github.com/shohebattar428) | [shohebattar428@gmail.com](mailto:shohebattar428@gmail.com)
 
-## Get the full project
-
-The source code, presentation, project report and technical documentation are available on request. Email [shaikhomar264@gmail.com](mailto:shaikhomar264@gmail.com).
-
 ## License
 
-[MIT](LICENSE)
+All rights reserved. See [LICENSE](LICENSE). For access and licensing, [send an email](mailto:shaikhomar264@gmail.com?subject=HealthCare%20AI%3A%20source%20code%20access&body=Hi%20Omar%2C%0A%0AI%27m%20interested%20in%20HealthCare%20AI.%0A%0AWhat%20I%20want%20to%20build%3A%20%0AWhat%20I%20need%20%28code%2C%20setup%20help%2C%20custom%20version%29%3A%20).
