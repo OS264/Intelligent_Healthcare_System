@@ -16,7 +16,15 @@ Check symptoms, ask a health question, get a lab report explained and find care 
 
 ## Watch the launch video
 
-[![Play the HealthCare AI launch video](screenshots/launch-video.jpg)](launch-video.mp4)
+
+
+https://github.com/user-attachments/assets/fa07f42b-e5a8-4cee-9648-d6639946a02f
+
+
+
+
+
+
 
 One minute, with sound. The booking shown is a preview. Music by Sascha Ende ([ende.app](https://ende.app)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
