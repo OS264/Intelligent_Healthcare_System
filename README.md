@@ -1,176 +1,93 @@
-# 🏥 HealthCare AI - Your AI-Powered Health Assistant 
+<div align="center">
 
-https://www.loom.com/share/49cba8d0ff524b8bab0c62324a7b1d6a
+# HealthCare AI
 
-HealthAI Assistant is a **full-stack, AI-powered healthcare ecosystem** designed to streamline early-stage patient care by combining **multimodal AI, predictive diagnostics, geospatial intelligence, and automated teleconsultation workflows** into a single production-grade platform.
+**Make sense of how you feel.**
 
-This project demonstrates **advanced AI system design, full-stack orchestration, and real-world healthcare problem solving**.
+Check symptoms, ask a health question, get a lab report explained and find care nearby, in plain words.
 
----
+### [Open the live app](https://healthcare-ai-en9e.onrender.com)
 
-## ✨ Project Highlights
-- Multimodal AI core (text + vision)
-- Large Language Models for clinical reasoning
-- Automated telemedicine & payment workflow
-- Real-time hospital discovery using geospatial data
-- End-to-end AI + backend + frontend integration
+![HealthCare AI home page](screenshots/home.png)
 
----
+</div>
 
-## 🧠 Multimodal AI Core
+> **Not medical advice.** AI answers can be wrong. Always check with a qualified doctor, and call your local emergency number in an emergency.
 
-### 1️⃣ Clinical Entity Extraction (Vision + Text)
-- Implemented **Llama 4 Scout (17B Vision)** to process **unstructured medical PDFs, lab reports, and scanned documents**.
-- The model reads and understands:
-  - Lab values
-  - Medical terminology
-  - Diagnostic indicators
-- Automatically extracts critical patient information from **visual and textual medical data**.
+## Watch the launch video
 
-> This enables the system to *“read reports”* and *“see medical documents”* like a clinician.
+https://github.com/user-attachments/assets/fa07f42b-e5a8-4cee-9648-d6639946a02f
 
----
+One minute, with sound. The booking shown is a preview. Music by Sascha Ende ([ende.app](https://ende.app)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-### 2️⃣ Predictive Diagnostics & Clinical Reasoning
-- Integrated **Llama 3.3 (70B)** as the conversational and reasoning engine.
-- Provides:
-  - Symptom-based disease prediction
-  - Personalized recovery and precaution plans
-  - Context-aware medical guidance
-- High-parameter architecture allows **nuanced medical reasoning**, outperforming smaller models in complex health scenarios.
+## Want the full project?
 
----
+The source code, setup guide, project report, presentation and technical documentation are available on request. I can also help you set it up or adapt it to your needs.
 
-## 🏗️ System Architecture & Workflows
+**[Email me for access and licensing](mailto:shaikhomar264@gmail.com?subject=HealthCare%20AI%3A%20source%20code%20access&body=Hi%20Omar%2C%0A%0AI%27m%20interested%20in%20HealthCare%20AI.%0A%0AWhat%20I%20want%20to%20build%3A%20%0AWhat%20I%20need%20%28code%2C%20setup%20help%2C%20custom%20version%29%3A%20)** and tell me what you'd like to build. If the link doesn't open, write to shaikhomar264@gmail.com.
 
-### 🔹 Backend & Orchestration
-- Built using **Python + FastAPI**
-- Handles:
-  - Model inference
-  - Workflow automation
-  - API orchestration
-  - Secure request handling
+## What it does
 
----
+| Tool | What you get |
+|---|---|
+| **Check symptoms** | Pick 2 to 5 symptoms by search or body area. The AI explains the likely cause, home care, diet, warning signs and which specialist to see |
+| **Ask a question** | Type or speak in English, Hindi or Marathi. Answers can be read aloud where the browser supports it |
+| **Explain a report** | Upload a PDF, JPG or PNG up to 10 MB and get the results in plain language |
+| **Find care nearby** | Hospitals and clinics around you on a 3D radar, nearest first, with Google Maps directions |
+| **Book a consultation** | A walkthrough of an online booking: visit details, UPI QR code and confirmation. It is a preview, so no real appointment or payment is made |
 
-### 🌍 Geospatial Intelligence (Care Discovery)
-- Integrated **Leaflet.js** with **Overpass API**
-- Uses live geolocation to:
-  - Identify nearby hospitals
-  - Display facilities on an interactive map
-- Bridges the gap between **diagnosis and treatment access**.
+## Screenshots
 
----
+| Check symptoms | Ask a question |
+|---|---|
+| ![Choosing symptoms by body area](screenshots/symptoms.png) | ![A chat answer with warning signs](screenshots/chat.png) |
 
-### 💳 FinTech + Telemedicine Automation
-Designed a **complete business logic loop**:
+![Uploading a lab report](screenshots/report.png)
 
-1. User receives AI-based diagnosis  
-2. System generates **UPI QR code** for payment simulation  
-3. After confirmation:
-   - **Google Meet link** is dynamically created
-   - Appointment details are auto-generated  
-4. Confirmation is sent via **SMTP email automation**
+## How it works
 
-> This workflow demonstrates understanding of **monetizable, real-world healthcare systems**.
+```mermaid
+flowchart LR
+    U[Browser: React app] --> A[FastAPI backend]
+    A -->|Symptoms, chat, PDF text| T[Text model on Groq]
+    A -->|Report images| V[Vision model on Groq]
+    A -->|Nearby care| O[OpenStreetMap]
+    A -->|Prediction API| M[scikit-learn model]
+```
 
----
+- **Two AI models.** `gpt-oss-120b` handles symptoms, chat and PDF reports. `qwen3.8-27b` reads report images.
+- **A prediction model of our own.** A scikit-learn SVC covers 132 symptoms and 41 conditions through a separate API that needs no AI provider.
+- **Live map data.** Places come from the OpenStreetMap Overpass API, and the search widens when nothing is close.
+- **Rate limits** on the AI, map and booking requests protect the service from overuse.
 
-### 🧩 Advanced Prompt Engineering
-- Designed structured, safety-aware prompts for:
-  - Llama 3.3 (70B)
-  - Llama 4 Scout (17B Vision)
-- Focused on:
-  - Clinical accuracy
-  - Reduced hallucinations
-  - High-stakes healthcare reliability
+## Tech stack
 
----
+| Part | Built with |
+|---|---|
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, three.js, Motion |
+| **Backend** | Python 3.11, FastAPI, Uvicorn |
+| **AI** | Groq |
+| **Machine learning and data** | scikit-learn, pandas, NumPy |
+| **Documents and images** | PyMuPDF, qrcode |
+| **Services** | OpenStreetMap Overpass API, Google Translate, Gmail |
+| **Hosting** | Docker, Render |
 
-### 🧑‍💻 Full-Stack Integration
-- Backend: **Python, FastAPI**
-- Frontend: **JavaScript, Leaflet.js**
-- AI Models: **Llama 3.3 70B, Llama 4 Scout 17B Vision**
-- APIs:
-  - OpenAI / LLM APIs
-  - Overpass API
-  - Google Meet API
-  - Google Translate
-  - SMTP (Email Automation)
+## Good to know
 
----
+- Reports and chat messages are sent to Groq for processing. Remove names and ID numbers before you upload a report.
+- In the booking preview, the doctors are examples and the meeting link does not open a real meeting. Please don't send real payments.
+- Hindi and Marathi answers use Google Translate, which is sometimes unavailable.
 
-## 🛠️ Technology Stack
+## Team
 
-**Backend**
-- Python
-- FastAPI
+**Omar Shaikh**, AI Engineer and Full Stack Developer<br>
+Multimodal AI and API integration, agentic workflow design, chatbot, medical report analyzer, backend and full-stack orchestration<br>
+[GitHub](https://github.com/OS264) | [shaikhomar264@gmail.com](mailto:shaikhomar264@gmail.com)
 
-**AI / ML**
-- Llama 3.3 (70B)
-- Llama 4 Scout (17B Vision)
-- Scikit-learn
-- Pandas
-- NumPy
+**Shoheb Amjad Attar**, AI Engineer and System Architect<br>
+Multimodal AI integration, LLM-based clinical reasoning, system architecture, telemedicine workflow, backend and full-stack orchestration<br>
+[GitHub](https://github.com/shohebattar428) | [shohebattar428@gmail.com](mailto:shohebattar428@gmail.com)
 
-**OCR & Document Processing**
-- pdfplumber
-- pdf2image
-- pytesseract
+## License
 
-**Frontend & Mapping**
-- JavaScript
-- Leaflet.js
-- Overpass API
-
-**Utilities & Services**
-- OpenAI API
-- Google Meet API
-- SMTP
-- qrcode
-- uuid
-- python-dotenv
-
----
-
-## 👥 Contributors
-### 👤 Omar Shaikh  
-**Role:** AI Engineer & Full Stack Developer  
-- Multimodal AI and API Integration 
-- Agentic Workflow Design   
-- Chatbot Integration  
-- Medical Report Analyzer Design   
-- Backend & full-stack orchestration 
-
-📧 Email: shaikhomar264@gmail.com
-🌐 GitHub: https://github.com/OS264
-
-### 👤 Shoheb Amjad Attar  
-**Role:** AI Engineer & System Architect  
-- Multimodal AI integration  
-- LLM-based clinical reasoning  
-- System architecture design  
-- Telemedicine workflow automation  
-- Backend & full-stack orchestration  
-
-📧 Email: shohebattar428@gmail.com  
-🌐 GitHub: https://github.com/shohebattar428  
-
----
-
-## 📦 Project Resources
-- ✅ Full Source Code  
-- ✅ PPT Presentation  
-- ✅ Project Report  
-- ✅ Technical Documentation  
-
-📩 **For access:**  
-Email: **shaikhomar264@gmail.com**
-
----
-
-⭐ If you find this project valuable, consider starring the repository!
-
-
-
-
+All rights reserved. See [LICENSE](LICENSE). For access and licensing, [send an email](mailto:shaikhomar264@gmail.com?subject=HealthCare%20AI%3A%20source%20code%20access&body=Hi%20Omar%2C%0A%0AI%27m%20interested%20in%20HealthCare%20AI.%0A%0AWhat%20I%20want%20to%20build%3A%20%0AWhat%20I%20need%20%28code%2C%20setup%20help%2C%20custom%20version%29%3A%20).
